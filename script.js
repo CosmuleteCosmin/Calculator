@@ -11,12 +11,16 @@ function multiply(a, b){
 }
 
 function divide(a, b){
+    if(b == 0){
+        return "ERROR!";
+    }
     return Number((a / b).toFixed(5));
 }
 
 let number1 = 0;
 let number2 = 0;
 let operator = "";
+let isResultDisplayed = false;
 
 function operate(number1, number2, operator){
     switch(operator){
@@ -55,21 +59,23 @@ buttons.forEach(button => {
             }
         }
         else if(["+", "-", "/", "*"].includes(value)){
-            if(number1 != 0 && number2 != 0)
+            if(operator !== "")
             {
                     number1 = operate(Number(number1), Number(number2), operator);
                     display.textContent = number1;
+                    isResultDisplayed = true;
             }
             operator = value;
             number2 = 0;
         }
-        else if(value === "="){
+        else if(value === "=" && operator !== ""){
             number1 = operate(Number(number1), Number(number2), operator);
                     display.textContent = number1;
             operator = "";
             number2 = 0;
+            isResultDisplayed = true;
         }
-        else if(operator !== ""){
+        else if(operator !== "" && value != "="){
             if(number2 === 0){
                 number2 = value;
             } 
@@ -78,8 +84,12 @@ buttons.forEach(button => {
             }
             display.textContent = number2;
         }
-        else{
-            if(number1 === 0){
+        else if(value != "="){
+            if (isResultDisplayed === true) {
+                number1 = value; 
+                isResultDisplayed = false; 
+            }
+            else if(number1 === 0){
                 number1 = value;
             } 
             else{
